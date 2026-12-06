@@ -16,16 +16,16 @@ public class Day1 {
 
         Map<Integer, Integer> idMap = new HashMap<>();
 
-        for (int i = 0; i < iDs.length; i++) {
-            if (!idMap.containsKey(iDs[i])) {
-                idMap.put(iDs[i], 1);
+        for (int iD : iDs) {
+            if (!idMap.containsKey(iD)) {
+                idMap.put(iD, 1);
             } else {
-                idMap.put(iDs[i], idMap.get(iDs[i]) + 1);
+                idMap.put(iD, idMap.get(iD) + 1);
             }
         }
 
         while (currHighestIdIteration < maxIdAmount) {
-            int currHighestid = Collections.max(idMap.entrySet(), Map.Entry.comparingByValue()).getKey();
+            int currHighestid = Collections.max(idMap.entrySet(), Map.Entry.comparingByValue()).getKey(); //Method can be changed to min for part 2 of Day 1 (get 3 least common IDs)
             mostCommonIDs[currHighestIdIteration] = currHighestid;
             idMap.remove(currHighestid);
             currHighestIdIteration++;
@@ -34,11 +34,11 @@ public class Day1 {
         return mostCommonIDs;
     }
 
-    public static int getMultiplicationResult(int[] mostCommonIds){
+    public static int getMultiplicationResult(int[] mostCommonIds) {
         int result = 1;
-        for (int i = 0; i < mostCommonIds.length; i++) {
+        for (int mostCommonId : mostCommonIds) {
 
-            result *= mostCommonIds[i];
+            result *= mostCommonId;
         }
         return result;
     }
