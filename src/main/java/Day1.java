@@ -22,7 +22,6 @@ public class Day1 {
             } else {
                 idMap.put(iDs[i], idMap.get(iDs[i]) + 1);
             }
-
         }
 
         while (currHighestIdIteration < maxIdAmount) {
@@ -35,7 +34,7 @@ public class Day1 {
         return mostCommonIDs;
     }
 
-    public static int getMultiplicationresult(int[] mostCommonIds){
+    public static int getMultiplicationResult(int[] mostCommonIds){
         int result = 1;
         for (int i = 0; i < mostCommonIds.length; i++) {
 
