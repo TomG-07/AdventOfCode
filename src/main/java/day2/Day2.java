@@ -1,16 +1,21 @@
 package day2;
 
+import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
 
 public class Day2 {
 
     private static String checkPoints = "roygbv";
     private static int maxSteps = 6;
-    private static char[] fileInput = readTextFileInput();
 
-    public static int move() {
+    //Part 1
+    public static int moveGivenFile(char[] fileInput) {
 
         int distanceTraveled = 0;
         String current = "r";
@@ -32,10 +37,43 @@ public class Day2 {
         return distanceTraveled;
     }
 
+    //Part 2
+    public static char[] rearrangeFileInput(char[] fileInput) {
+        char current = 'r';
 
-    private static char[] readTextFileInput() {
+        String result = "";
+        List<Character> fileInputList = new String(fileInput)
+                .chars()
+                .mapToObj(c -> (char) c)
+                .collect(Collectors.toCollection(ArrayList::new));
+
+
+        while (!fileInputList.isEmpty()) {
+            for (int i = 0; i < maxSteps; i++) {
+                int possibleTravelDistance = (checkPoints.indexOf(current) - i + maxSteps) % maxSteps;
+                Character possibleMove = checkPoints.charAt(possibleTravelDistance);
+
+                if (fileInputList.contains(possibleMove)) {
+                    result += possibleMove;
+                    current = possibleMove;
+                    fileInputList.remove(possibleMove);
+                    break;
+                }
+            }
+        }
+        try (PrintWriter out = new PrintWriter("src/main/java/day2/Part2Result")){
+            out.println(result);
+
+        } catch (FileNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+        return result.toCharArray() ;
+    }
+
+
+    public static char[] readTextFileInput(String path) {
         try {
-            return Files.readString(Path.of("src/main/resources/Day2Input.txt"))
+            return Files.readString(Path.of(path))
                     .replaceAll("\\s+", "")
                     .toCharArray();
         } catch (IOException e) {
