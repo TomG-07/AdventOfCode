@@ -11,7 +11,7 @@ import java.util.stream.Stream;
 
 public class Day3 {
 
-    //Part2 probably the most inefficient way to solve this problem but it works ig
+    //Part1 probably the most inefficient way to solve this problem but it works ig
     public static int getTreeCount() {
         List<List<String>> grid = readFileInput();
         int totalSquares = 0;
@@ -45,7 +45,7 @@ public class Day3 {
         return totalSquares;
     }
 
-    //Part Even worse
+    //Part2 Even worse
     //TODO: Enhance algorithm
     public static int getTreeCountRotated() {
         List<List<String>> grid = readFileInput();
