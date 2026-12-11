@@ -12,7 +12,7 @@ import java.util.stream.Stream;
 public class Day4 {
 
     //Abomination of code
-    //Part1 and Part2 - Switch Input Method
+    //Part1 and Part2 - switch input method
     public static int getMinInputs() {
         int minPrinterInputs = 0;
         List<String> barcodes = readFileInputOneLine();
